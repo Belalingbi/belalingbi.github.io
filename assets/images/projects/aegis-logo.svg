@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="AEGIS Logo">
+  <defs>
+    <linearGradient id="aegisGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="24" fill="#0b1120"/>
+  <path d="M60 16L96 30v26c0 24-15.5 42-36 48-20.5-6-36-24-36-48V30l36-14z" fill="url(#aegisGrad)" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M60 32l18 7v15c0 14-7.5 25-18 29-10.5-4-18-15-18-29V39l18-7z" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M51 60l6 6 13-14" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

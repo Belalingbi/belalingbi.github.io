@@ -1,0 +1,50 @@
+name: Security Hardening Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run static security and integrity audit
+        run: |
+          node -e '
+          const fs = require("fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const jsFiles = ["js/projects-data.js", "js/main.js"];
+
+          if (!html.includes("Content-Security-Policy")) {
+            throw new Error("Missing Content-Security-Policy meta tag in index.html");
+          }
+          if (/\son[a-z]+\s*=/i.test(html)) {
+            throw new Error("Inline event handler detected in index.html");
+          }
+          if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
+            throw new Error("Inline <script> tag detected in index.html");
+          }
+          const blankLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/gi) || [];
+          for (const tag of blankLinks) {
+            if (!/rel="[^"]*noopener[^"]*noreferrer[^"]*"/i.test(tag)) {
+              throw new Error("External target=_blank link missing rel=noopener noreferrer: " + tag);
+            }
+          }
+          for (const file of jsFiles) {
+            const src = fs.readFileSync(file, "utf8");
+            if (/\b(innerHTML|outerHTML|document\.write|eval)\b/.test(src)) {
+              throw new Error("Unsafe DOM/JS sink detected in " + file);
+            }
+          }
+          console.log("All security hardening checks passed.");
+          '

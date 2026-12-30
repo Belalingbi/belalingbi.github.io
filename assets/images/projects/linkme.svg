@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="LinkMe Logo">
+  <rect width="120" height="120" rx="24" fill="#0f2942"/>
+  <rect x="26" y="44" width="38" height="24" rx="12" fill="none" stroke="#38bdf8" stroke-width="5"/>
+  <rect x="56" y="52" width="38" height="24" rx="12" fill="none" stroke="#e0f2fe" stroke-width="5"/>
+  <circle cx="90" cy="30" r="7" fill="#22c55e"/>
+</svg>

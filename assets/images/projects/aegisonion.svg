@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="AegisOnion Logo">
+  <rect width="120" height="120" rx="24" fill="#1e1b4b"/>
+  <circle cx="60" cy="60" r="36" fill="none" stroke="#818cf8" stroke-width="3"/>
+  <circle cx="60" cy="60" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="60" cy="60" r="12" fill="#0284c7"/>
+  <path d="M60 16v12M60 92v12M16 60h12M92 60h12" stroke="#a5b4fc" stroke-width="3" stroke-linecap="round"/>
+</svg>

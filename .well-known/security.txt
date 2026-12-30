@@ -1,0 +1,7 @@
+Contact: mailto:belalingbi@gmail.com
+Contact: mailto:belalingbi@europe.com
+Contact: mailto:cyberanonymat@gmail.com
+Preferred-Languages: fr, en
+Canonical: https://belalingbi.github.io/.well-known/security.txt
+Expires: 2027-12-31T23:59:59.000Z
+Policy: https://github.com/Belalingbi/belalingbi.github.io/blob/main/SECURITY.md
