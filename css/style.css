@@ -442,6 +442,28 @@ body {
   max-width: 68ch;
 }
 
+.sync-status {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--brand-accent);
+  font-weight: 600;
+}
+
+.project-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.project-stars {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
 /* About */
 .about-layout {
   display: grid;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://raw.githubusercontent.com data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://raw.githubusercontent.com data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -174,10 +174,11 @@
           <span class="eyebrow" data-i18n="projects.eyebrow">Open Source GitHub</span>
           <h2 class="section-title" data-i18n="projects.title">Catalogue des Projets Phares</h2>
           <p class="section-subtitle" data-i18n="projects.subtitle"></p>
+          <p class="sync-status mono" id="github-sync-status"></p>
         </div>
 
         <div class="filter-bar" id="project-filters" role="tablist" aria-label="Project categories">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="projects.filters.all">Tous (8)</button>
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" id="filter-all-btn" data-i18n="projects.filters.all">Tous (8)</button>
           <button type="button" class="filter-btn" data-filter="cyber" role="tab" aria-selected="false" data-i18n="projects.filters.cyber">Cybersécurité</button>
           <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false" data-i18n="projects.filters.ai">IA &amp; Data</button>
           <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false" data-i18n="projects.filters.systems">Systèmes &amp; Langages</button>

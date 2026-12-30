@@ -53,6 +53,12 @@
 
   let currentLang = 'fr';
   let currentFilter = 'all';
+  let allProjects = PROJECTS.slice();
+  let syncMode = 'static';
+
+  const GITHUB_REPOS_API = 'https://api.github.com/users/Belalingbi/repos?sort=updated&per_page=100';
+  const GITHUB_CACHE_KEY = 'belalingbi_github_repos_v1';
+  const GITHUB_CACHE_TTL_MS = 10 * 60 * 1000;
 
   function isSafeHttpsUrl(url) {
     if (typeof url !== 'string') return false;
@@ -61,6 +67,174 @@
       return parsed.protocol === 'https:' || parsed.origin === window.location.origin;
     } catch (_err) {
       return false;
+    }
+  }
+
+  function isSafeGitHubRepoUrl(url) {
+    if (typeof url !== 'string') return false;
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === 'https:' && parsed.hostname === 'github.com';
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function extractRepoKey(url) {
+    if (typeof url !== 'string') return '';
+    return url.replace(/\/+$/, '').split('/').pop().toLowerCase();
+  }
+
+  function inferCategories(repo) {
+    const text = `${repo.name || ''} ${repo.description || ''} ${(repo.topics || []).join(' ')} ${repo.language || ''}`.toLowerCase();
+    const cats = new Set();
+
+    if (/(cyber|sec|aegis|tor|onion|e2ee|crypt|pentest|forensic|osint|zero-trust|audit|waf|hardening)/.test(text)) {
+      cats.add('cyber');
+    }
+    if (/(ai|ia|llm|ml|neural|data|python|opencv|agent|multimodal|rag)/.test(text)) {
+      cats.add('ai');
+    }
+    if (/(os|kernel|uefi|lang|compiler|vm|bytecode|c\b|c\+\+|rust|system|linux|android)/.test(text)) {
+      cats.add('systems');
+    }
+    if (/(web|react|html|css|node|fastapi|trade|fintech|app|api|typescript|javascript)/.test(text)) {
+      cats.add('web');
+    }
+
+    if (cats.size === 0) cats.add('cyber');
+    return Array.from(cats);
+  }
+
+  function normalizeGitHubRepo(repo) {
+    if (!repo || typeof repo.name !== 'string' || !isSafeGitHubRepoUrl(repo.html_url)) {
+      return null;
+    }
+    const nameLower = repo.name.toLowerCase();
+    if (nameLower === 'belalingbi.github.io' || nameLower === 'belalingbi') {
+      return null;
+    }
+
+    const techList = [];
+    if (typeof repo.language === 'string' && repo.language.trim()) {
+      techList.push(repo.language.trim());
+    }
+    if (Array.isArray(repo.topics)) {
+      repo.topics.slice(0, 4).forEach((t) => {
+        if (typeof t === 'string' && t.trim() && !techList.includes(t.trim())) {
+          techList.push(t.trim());
+        }
+      });
+    }
+    if (techList.length === 0) techList.push('Open Source');
+
+    const safeDesc = typeof repo.description === 'string' ? repo.description.trim() : '';
+
+    return {
+      id: `gh-${nameLower}`,
+      title: repo.name,
+      categories: inferCategories(repo),
+      logoUrl: 'assets/images/projects/github-repo.svg',
+      fallbackLogo: 'assets/images/projects/github-repo.svg',
+      repoUrl: repo.html_url,
+      stars: Number.isFinite(repo.stargazers_count) ? repo.stargazers_count : 0,
+      tech: techList,
+      fr: {
+        badge: I18N.fr.projects.newRepoBadge,
+        tagline: repo.language ? `Projet ${repo.language} • GitHub` : 'Projet Open-Source • GitHub',
+        description: safeDesc || I18N.fr.projects.defaultRepoDesc
+      },
+      en: {
+        badge: I18N.en.projects.newRepoBadge,
+        tagline: repo.language ? `${repo.language} Project • GitHub` : 'Open-Source Project • GitHub',
+        description: safeDesc || I18N.en.projects.defaultRepoDesc
+      }
+    };
+  }
+
+  function mergeWithGitHubRepos(repos) {
+    if (!Array.isArray(repos)) return;
+
+    const repoMap = new Map();
+    repos.forEach((r) => {
+      if (r && typeof r.name === 'string') {
+        repoMap.set(r.name.toLowerCase(), r);
+      }
+    });
+
+    const curatedKeys = new Set();
+    const merged = PROJECTS.map((proj) => {
+      const key = extractRepoKey(proj.repoUrl);
+      curatedKeys.add(key);
+      const live = repoMap.get(key);
+      if (live && Number.isFinite(live.stargazers_count)) {
+        return Object.assign({}, proj, { stars: live.stargazers_count });
+      }
+      return proj;
+    });
+
+    repos.forEach((repo) => {
+      if (!repo || typeof repo.name !== 'string') return;
+      if (repo.fork) return;
+      const key = repo.name.toLowerCase();
+      if (curatedKeys.has(key)) return;
+      const normalized = normalizeGitHubRepo(repo);
+      if (normalized) merged.push(normalized);
+    });
+
+    allProjects = merged;
+  }
+
+  async function syncGitHubRepos() {
+    try {
+      const cachedRaw = sessionStorage.getItem(GITHUB_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && Array.isArray(cached.repos) && (Date.now() - cached.ts) < GITHUB_CACHE_TTL_MS) {
+          mergeWithGitHubRepos(cached.repos);
+          syncMode = 'live';
+          renderProjects(currentLang, currentFilter);
+          return;
+        }
+      }
+    } catch (_err) {
+      // Ignore storage errors
+    }
+
+    try {
+      const res = await fetch(GITHUB_REPOS_API, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (res.ok) {
+        const repos = await res.json();
+        if (Array.isArray(repos)) {
+          mergeWithGitHubRepos(repos);
+          syncMode = 'live';
+          try {
+            sessionStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({ ts: Date.now(), repos }));
+          } catch (_err) {
+            // Ignore storage quota errors
+          }
+          renderProjects(currentLang, currentFilter);
+          return;
+        }
+      }
+    } catch (_err) {
+      // Fall through to local snapshot
+    }
+
+    try {
+      const fallbackRes = await fetch('data/github-repos.json');
+      if (fallbackRes.ok) {
+        const repos = await fallbackRes.json();
+        if (Array.isArray(repos)) {
+          mergeWithGitHubRepos(repos);
+          syncMode = 'cached';
+          renderProjects(currentLang, currentFilter);
+        }
+      }
+    } catch (_err) {
+      // Keep static PROJECTS
     }
   }
 
@@ -179,9 +353,25 @@
     if (!container) return;
     clearNode(container);
 
+    const allBtn = document.getElementById('filter-all-btn');
+    if (allBtn) {
+      allBtn.textContent = `${I18N[lang].projects.filters.allPrefix} (${allProjects.length})`;
+    }
+
+    const syncEl = document.getElementById('github-sync-status');
+    if (syncEl) {
+      if (syncMode === 'live') {
+        syncEl.textContent = `● ${I18N[lang].projects.syncLive}`;
+      } else if (syncMode === 'cached') {
+        syncEl.textContent = `● ${I18N[lang].projects.syncCached}`;
+      } else {
+        syncEl.textContent = '';
+      }
+    }
+
     const viewLabel = I18N[lang].projects.viewRepo;
 
-    PROJECTS.filter((p) => matchesFilter(p, filter)).forEach((project) => {
+    allProjects.filter((p) => matchesFilter(p, filter)).forEach((project) => {
       const loc = project[lang];
       const card = el('article', 'project-card');
 
@@ -199,7 +389,12 @@
       logoWrap.appendChild(img);
 
       const body = el('div', 'project-body');
-      body.appendChild(el('span', 'project-badge', loc.badge));
+      const metaRow = el('div', 'project-meta-row');
+      metaRow.appendChild(el('span', 'project-badge', loc.badge));
+      if (typeof project.stars === 'number' && project.stars > 0) {
+        metaRow.appendChild(el('span', 'project-stars', `★ ${project.stars}`));
+      }
+      body.appendChild(metaRow);
       body.appendChild(el('h3', 'project-title', project.title));
       body.appendChild(el('p', 'project-tagline', loc.tagline));
       body.appendChild(el('p', 'project-desc', loc.description));
@@ -443,5 +638,6 @@
     currentLang = detectInitialLanguage();
     initEvents();
     renderAll();
+    syncGitHubRepos();
   });
 })();

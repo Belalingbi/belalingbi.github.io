@@ -1,0 +1,51 @@
+name: Sync GitHub Repositories
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-repos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch public repositories for Belalingbi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data
+          curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/users/Belalingbi/repos?sort=updated&per_page=100" \
+            | node -e '
+              const fs = require("fs");
+              const raw = fs.readFileSync(0, "utf8");
+              const repos = JSON.parse(raw).map(r => ({
+                name: r.name,
+                html_url: r.html_url,
+                description: r.description,
+                language: r.language,
+                topics: Array.isArray(r.topics) ? r.topics : [],
+                stargazers_count: r.stargazers_count,
+                fork: Boolean(r.fork),
+                updated_at: r.updated_at
+              }));
+              fs.writeFileSync("data/github-repos.json", JSON.stringify(repos, null, 2) + "\n");
+            '
+
+      - name: Commit updated repository snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-repos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-sync public GitHub repositories"
+            git push
+          fi

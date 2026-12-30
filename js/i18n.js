@@ -42,12 +42,17 @@ window.PORTFOLIO_I18N = Object.freeze({
       subtitle: 'Des systèmes conçus avec une exigence stricte de durcissement, de cryptographie appliquée et d’architecture résiliente.',
       filters: {
         all: 'Tous (8)',
+        allPrefix: 'Tous',
         cyber: 'Cybersécurité',
         ai: 'IA & Data',
         systems: 'Systèmes & Langages',
         web: 'Web & FinTech'
       },
-      viewRepo: 'Voir sur GitHub'
+      viewRepo: 'Voir sur GitHub',
+      newRepoBadge: 'Nouveau Dépôt GitHub',
+      defaultRepoDesc: 'Dépôt open-source publié sur GitHub (synchronisé automatiquement).',
+      syncLive: 'Synchronisé en direct avec GitHub (@Belalingbi)',
+      syncCached: 'Synchronisé avec le catalogue GitHub (@Belalingbi)'
     },
     skills: {
       eyebrow: 'Compétences',
@@ -290,12 +295,17 @@ window.PORTFOLIO_I18N = Object.freeze({
       subtitle: 'Systems engineered with strict hardening standards, applied cryptography, and resilient architectures.',
       filters: {
         all: 'All (8)',
+        allPrefix: 'All',
         cyber: 'Cybersecurity',
         ai: 'AI & Data',
         systems: 'Systems & Languages',
         web: 'Web & FinTech'
       },
-      viewRepo: 'View on GitHub'
+      viewRepo: 'View on GitHub',
+      newRepoBadge: 'New GitHub Repository',
+      defaultRepoDesc: 'Open-source repository published on GitHub (automatically synced).',
+      syncLive: 'Live-synced with GitHub (@Belalingbi)',
+      syncCached: 'Synced with GitHub catalog (@Belalingbi)'
     },
     skills: {
       eyebrow: 'Capabilities',
