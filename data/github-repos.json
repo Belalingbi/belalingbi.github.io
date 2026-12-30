@@ -1,1 +1,112 @@
-[]
+[
+  {
+    "name": "AegisMAS",
+    "html_url": "https://github.com/Belalingbi/AegisMAS",
+    "description": "Système Multi-Agent IA Sécurisé (MAS)",
+    "language": "Python",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-30T16:07:18Z"
+  },
+  {
+    "name": "IRis",
+    "html_url": "https://github.com/Belalingbi/IRis",
+    "description": "Reverse Engineering & Clean-Room Recompilation AI",
+    "language": "Python",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-30T15:31:24Z"
+  },
+  {
+    "name": "belalingbi.github.io",
+    "html_url": "https://github.com/Belalingbi/belalingbi.github.io",
+    "description": "Portfolio",
+    "language": "JavaScript",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-30T13:24:12Z"
+  },
+  {
+    "name": "AegisTradeBot",
+    "html_url": "https://github.com/Belalingbi/AegisTradeBot",
+    "description": "Trade Bot",
+    "language": "Python",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-29T16:07:17Z"
+  },
+  {
+    "name": "AegisOnion",
+    "html_url": "https://github.com/Belalingbi/AegisOnion",
+    "description": "Navigateur web pour Anonymat",
+    "language": "JavaScript",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-29T15:22:23Z"
+  },
+  {
+    "name": "VectraGrid",
+    "html_url": "https://github.com/Belalingbi/VectraGrid",
+    "description": "Plateforme d’entraînement à la cybersécurité orientée pratique ",
+    "language": "Python",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-25T13:10:58Z"
+  },
+  {
+    "name": "LinkMe",
+    "html_url": "https://github.com/Belalingbi/LinkMe",
+    "description": "Réseau Socioprofessionnel",
+    "language": "JavaScript",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-23T13:28:01Z"
+  },
+  {
+    "name": "OmniCore",
+    "html_url": "https://github.com/Belalingbi/OmniCore",
+    "description": "Système d'exploitation Hybride",
+    "language": "C",
+    "topics": [],
+    "stargazers_count": 0,
+    "fork": false,
+    "updated_at": "2026-12-14T14:57:51Z"
+  },
+  {
+    "name": "HILAI",
+    "html_url": "https://github.com/Belalingbi/HILAI",
+    "description": "Intelligence Artificielle Universelle",
+    "language": "Python",
+    "topics": [],
+    "stargazers_count": 1,
+    "fork": false,
+    "updated_at": "2026-11-24T14:06:18Z"
+  },
+  {
+    "name": "aegis",
+    "html_url": "https://github.com/Belalingbi/aegis",
+    "description": "Commande Cybersécurité",
+    "language": "Python",
+    "topics": [],
+    "stargazers_count": 1,
+    "fork": false,
+    "updated_at": "2026-11-24T12:03:41Z"
+  },
+  {
+    "name": "aura-lang",
+    "html_url": "https://github.com/Belalingbi/aura-lang",
+    "description": "Language de programmation",
+    "language": "Python",
+    "topics": [],
+    "stargazers_count": 1,
+    "fork": false,
+    "updated_at": "2026-11-22T00:00:05Z"
+  }
+]
